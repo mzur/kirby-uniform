@@ -25,10 +25,9 @@ class SessionStoreActionTest extends TestCase
         $this->assertEmpty($session->get('session-store'));
 
         $action->perform();
-        $form = $session->get('session-store');
+        $data = $session->get('session-store');
 
-        $this->assertInstanceOf(Form::class, $form);
-        $this->assertEquals('my message', $form->data('message'));
+        $this->assertEquals(['message' => 'my message'], $data);
     }
 
     public function testPerformWithName()
@@ -40,9 +39,28 @@ class SessionStoreActionTest extends TestCase
         $this->assertEmpty($session->get('my-session-store'));
 
         $action->perform();
-        $form = $session->get('my-session-store');
+        $data = $session->get('my-session-store');
 
-        $this->assertInstanceOf(Form::class, $form);
-        $this->assertEquals('my message', $form->data('message'));
+        $this->assertEquals(['message' => 'my message'], $data);
+    }
+
+    public function testPerformEscapeHtml()
+    {
+        $session = App::instance()->session();
+        $this->form->data('message', '<b>my message</b>');
+        $action = new SessionStoreAction($this->form);
+        $action->perform();
+
+        $this->assertEquals(['message' => '&lt;b&gt;my message&lt;/b&gt;'], $session->get('session-store'));
+    }
+
+    public function testPerformNoEscapeHtml()
+    {
+        $session = App::instance()->session();
+        $this->form->data('message', '<b>my message</b>');
+        $action = new SessionStoreAction($this->form, ['escapeHtml' => false]);
+        $action->perform();
+
+        $this->assertEquals(['message' => '<b>my message</b>'], $session->get('session-store'));
     }
 }
