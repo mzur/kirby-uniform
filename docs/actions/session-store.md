@@ -57,5 +57,9 @@ return function ($kirby)
 
 ### name
 
-The name of the session key the form will be stored in. Defaults to `session-store`.
+The name of the session key the form data will be stored in. Defaults to `session-store`.
+
+### escapeHtml
+
+The form data is HTML-escaped by default. Set this option to `false` to disable escaping.
 

@@ -16,6 +16,7 @@ class SessionStoreAction extends Action
         $name = $this->option('name', 'session-store');
 
         // put form data into session
-        App::instance()->session()->set($name, $this->form->data());
+        $escape = $this->option('escapeHtml', true);
+        App::instance()->session()->set($name, $this->form->data('', '', $escape));
     }
 }

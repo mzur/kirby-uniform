@@ -43,4 +43,24 @@ class SessionStoreActionTest extends TestCase
 
         $this->assertEquals(['message' => 'my message'], $data);
     }
+
+    public function testPerformEscapeHtml()
+    {
+        $session = App::instance()->session();
+        $this->form->data('message', '<b>my message</b>');
+        $action = new SessionStoreAction($this->form);
+        $action->perform();
+
+        $this->assertEquals(['message' => '&lt;b&gt;my message&lt;/b&gt;'], $session->get('session-store'));
+    }
+
+    public function testPerformNoEscapeHtml()
+    {
+        $session = App::instance()->session();
+        $this->form->data('message', '<b>my message</b>');
+        $action = new SessionStoreAction($this->form, ['escapeHtml' => false]);
+        $action->perform();
+
+        $this->assertEquals(['message' => '<b>my message</b>'], $session->get('session-store'));
+    }
 }
