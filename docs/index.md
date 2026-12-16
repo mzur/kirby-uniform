@@ -16,8 +16,6 @@ Builtin actions:
 
 Install Uniform via Composer: `composer require mzur/kirby-uniform`
 
-Or [download](https://github.com/mzur/kirby-uniform/archive/master.zip) the repository and extract it to `site/plugins/uniform`.
-
 ## Setup
 
 Add this to your CSS:

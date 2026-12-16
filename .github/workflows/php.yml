@@ -25,9 +25,6 @@ jobs:
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
 
-    - name: Remove vendor directory
-      run: rm -rf vendor
-
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress --no-plugins
 

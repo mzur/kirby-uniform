@@ -7,7 +7,7 @@
     "authors": [
         {
             "name": "Martin Zurowietz",
-            "email": "martin@the-inspired-ones.de"
+            "email": "info@mzur.de"
         }
     ],
     "support": {
@@ -35,7 +35,10 @@
     "autoload-dev": {
         "psr-4": {
             "Uniform\\Tests\\": "tests/"
-        }
+        },
+        "files": [
+            "index.php"
+        ]
     },
     "extra": {
         "kirby": {

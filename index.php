@@ -2,7 +2,10 @@
 
 use Kirby\Cms\App as Kirby;
 
-@include_once __DIR__ . '/vendor/autoload.php';
+// Without this, a manual install only fails later with an unhelpful "class not found".
+if (!class_exists(\Uniform\Form::class)) {
+    throw new Exception('Uniform must be installed via Composer: composer require mzur/kirby-uniform');
+}
 
 Kirby::plugin('mzur/uniform', [
     'templates' => [
